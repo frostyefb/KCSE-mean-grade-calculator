@@ -92,3 +92,4 @@ print(F"tech  : {tech}")
 for key, values in grades.items():
     if points == values:
         print(f"you scored {values:1} points")
+        print(f"you scored {key}: {total_points} out of 84 points")

@@ -1,4 +1,5 @@
 grades = {
+    "A": 12,
     "A-": 11,
     "B+": 10,
     "B": 9,
@@ -43,7 +44,18 @@ def special(spec):
             else:
                 return lan
       
+def conversion(convert):
+    if convert >= 80:
+        pt = 12
+    elif convert < 30:
+        pt = 1
+    else:
+        pt = ((convert - 30) // 5) + 2           
+    return pt
+  
 
+name = input("what is your name: ")
+print()
 math = valid("maths")
 eng = special("english")
 kiswa = special("kiwahili")
@@ -68,11 +80,28 @@ for num in subject:
 total = total/700 * 100
 points = ((total - 30) // 5) + 2
 
+
+
+print(f"{name} here are your results for the test")
+math = conversion(math)
+eng = conversion(eng)
+kiswa = conversion(kiswa)
+chem = conversion(chem)
+sci = conversion(sci)
+human = conversion(human)
+cre = conversion(cre)
+tech = conversion(tech)
+
+print(F"math  : {math}")
+print(F"eng   : {eng}")
+print(F"kiswa : {kiswa}")
+print(F"chem  : {chem}")
+print(F"sci   : {sci}")
+print(F"human : {human}")
+print(F"cre   : {cre}")
+print(F"tech  : {tech}")
+
 for key, values in grades.items():
     if points == values:
-        print(f"you scored a {key}: {values}")
-
-print(subject)
-print(langu)
-print(points)
-print(total)
+        print(f"you scored a {key:2}:{values:4}")
+        print(f"your total is {total:.2f}")

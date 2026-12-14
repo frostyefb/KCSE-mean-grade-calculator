@@ -22,7 +22,7 @@ print("hello welcome to grader we help you get results fast and easy")
 def valid(con):
     while True:
         value = input(f"key your {con} results here: ")
-        if not value.isdigit() or len(value) > 2:
+        if not value.isdigit() or len(value) > 3:
             print("Invalid input")
         else:
             value = int(value)
@@ -35,7 +35,7 @@ def valid(con):
 def special(spec):
     while True:
         lan = input(f"key your {spec} results here: ")
-        if not lan.isdigit() or len(lan) > 2:
+        if not lan.isdigit() or len(lan) > 3:
             print("Invalid input")
         else:
             lan = int(lan)
@@ -65,21 +65,7 @@ human = valid("geo/histo")
 cre = valid("cre")
 tech = valid("tech")
 
-if eng > kiswa:
-    langu.append(kiswa)
-    subject.append(eng)
-else:
-    langu.append(eng)
-    subject.append(kiswa)
-"""
-subject.sort(reverse=True)
-subject[:5]
-
-for num in subject:
-    total += num
-total = total/700 * 100
-points = ((total - 30) // 5) + 2"""
-
+subject.append(max(eng, kiswa))
 total_points = sum(conversion(m) for m in subject)
 points = round(total_points / 7)
 
@@ -105,4 +91,4 @@ print(F"tech  : {tech}")
 
 for key, values in grades.items():
     if points == values:
-        print(f"you scored a {key:1} of {values:1} points")
+        print(f"you scored {values:1} points")

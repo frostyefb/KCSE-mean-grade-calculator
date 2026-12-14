@@ -71,15 +71,17 @@ if eng > kiswa:
 else:
     langu.append(eng)
     subject.append(kiswa)
-
+"""
 subject.sort(reverse=True)
 subject[:5]
 
 for num in subject:
     total += num
 total = total/700 * 100
-points = ((total - 30) // 5) + 2
+points = ((total - 30) // 5) + 2"""
 
+total_points = sum(conversion(m) for m in subject)
+points = round(total_points / 7)
 
 
 print(f"{name} here are your results for the test")
@@ -104,4 +106,4 @@ print(F"tech  : {tech}")
 for key, values in grades.items():
     if points == values:
         print(f"you scored a {key:2}:{values:4}")
-        print(f"your total is {total:.2f}")
+        print(f"your total is {total_points:.2f}")
